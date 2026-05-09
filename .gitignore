@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+.vscode-test/
+
+extension/node_modules/
+extension/dist/
+extension/out/
+
+webview/dist/
+
+game-core/target/
+webview/wasm/pkg/
+
+.DS_Store
+
+tmp/

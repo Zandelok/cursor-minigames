@@ -1,0 +1,111 @@
+{
+  "name": "cursor-agent-minigames-extension",
+  "displayName": "Cursor Agent Mini-Games",
+  "description": "Mini-games webview for Cursor agent runs",
+  "version": "0.1.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:minigames.openPanel",
+    "onCommand:minigames.pauseResume",
+    "onCommand:minigames.switchGame",
+    "onCommand:minigames.togglePin",
+    "onCommand:minigames.setRunning",
+    "onCommand:minigames.setFinished",
+    "onCommand:minigames.setUnknown"
+  ],
+  "main": "dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "minigames.openPanel",
+        "title": "Mini-Games: Open Panel"
+      },
+      {
+        "command": "minigames.pauseResume",
+        "title": "Mini-Games: Pause / Resume"
+      },
+      {
+        "command": "minigames.switchGame",
+        "title": "Mini-Games: Switch Game"
+      },
+      {
+        "command": "minigames.togglePin",
+        "title": "Mini-Games: Toggle Pin"
+      },
+      {
+        "command": "minigames.setRunning",
+        "title": "Mini-Games: Set Agent Running (Manual)"
+      },
+      {
+        "command": "minigames.setFinished",
+        "title": "Mini-Games: Set Agent Finished (Manual)"
+      },
+      {
+        "command": "minigames.setUnknown",
+        "title": "Mini-Games: Set Agent Unknown (Manual)"
+      }
+    ],
+    "configuration": {
+      "title": "Mini-Games",
+      "properties": {
+        "minigames.autoOpenOnAgentRun": {
+          "type": "boolean",
+          "default": true,
+          "description": "Open the mini-games panel when an agent run starts."
+        },
+        "minigames.onAgentFinish": {
+          "type": "string",
+          "enum": [
+            "pause",
+            "close",
+            "keep-open"
+          ],
+          "default": "pause",
+          "description": "Behavior when agent activity finishes."
+        },
+        "minigames.defaultGame": {
+          "type": "string",
+          "enum": [
+            "snake",
+            "tetris",
+            "flappy"
+          ],
+          "default": "snake",
+          "description": "Default game loaded in the panel."
+        },
+        "minigames.lifecycleSource": {
+          "type": "string",
+          "enum": [
+            "hooks",
+            "manual"
+          ],
+          "default": "hooks",
+          "description": "Source for agent lifecycle updates."
+        },
+        "minigames.hooksEventSourcePath": {
+          "type": "string",
+          "default": ".cursor/minigames-events.log",
+          "description": "Path to newline-delimited JSON event file written by hooks."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test test/*.test.cjs"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.96.0",
+    "@types/node": "^20.19.0",
+    "typescript": "^5.8.3"
+  }
+}
+

@@ -1,0 +1,21 @@
+{
+  "name": "cursor-agent-minigames",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "extension"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace extension && npm run webview:build",
+    "webview:build": "tsc --project webview/tsconfig.json",
+    "webview:check": "tsc --project webview/tsconfig.json --noEmit",
+    "lint": "npm run lint --workspace extension && npm run webview:check",
+    "webview:test": "npm run webview:build && node --test webview/test/*.test.mjs",
+    "test": "npm run test --workspace extension && npm run webview:test && cargo test --manifest-path game-core/Cargo.toml",
+    "wasm:build": "node scripts/build-wasm.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}
+
